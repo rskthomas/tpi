@@ -1,0 +1,25 @@
+Enviar archivo ../text_files/text_0.txt, tamaño 1000 bytes
+Hash: ffb44b3ff8c9fd56d4628ac40f4a77c152262a8871c6bd66a5545848a4ea6661
+client: connected to 192.168.0.107
+Tiempo transcurrido por conexión: 0.017864 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_0.txt, tamaño 1000 bytes
+Hash: ffb44b3ff8c9fd56d4628ac40f4a77c152262a8871c6bd66a5545848a4ea6661
+client: connected to 192.168.0.107
+Tiempo transcurrido por conexión: 0.013365 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_0.txt, tamaño 1000 bytes
+Hash: ffb44b3ff8c9fd56d4628ac40f4a77c152262a8871c6bd66a5545848a4ea6661
+client: connected to 192.168.0.107
+Tiempo transcurrido por conexión: 0.019453 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_0.txt, tamaño 1000 bytes
+Hash: ffb44b3ff8c9fd56d4628ac40f4a77c152262a8871c6bd66a5545848a4ea6661
+client: connected to 192.168.0.107
+Tiempo transcurrido por conexión: 0.018204 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_0.txt, tamaño 1000 bytes
+Hash: ffb44b3ff8c9fd56d4628ac40f4a77c152262a8871c6bd66a5545848a4ea6661
+client: connected to 192.168.0.107
+Tiempo transcurrido por conexión: 0.013964 seg
+Transmision Finalizada

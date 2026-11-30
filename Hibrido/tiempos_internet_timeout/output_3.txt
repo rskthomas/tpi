@@ -1,0 +1,25 @@
+Enviar archivo ../text_files/text_3.txt, tamaño 1000000 bytes
+Hash: 6280254475ba39b448a4e59300c5dcfdb29cec622e3a6dc58196e8e5948ca113
+client: connected to 172.204.72.1
+Tiempo transcurrido por conexión: 4.167056 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_3.txt, tamaño 1000000 bytes
+Hash: 6280254475ba39b448a4e59300c5dcfdb29cec622e3a6dc58196e8e5948ca113
+client: connected to 172.204.72.1
+Tiempo transcurrido por conexión: 4.164985 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_3.txt, tamaño 1000000 bytes
+Hash: 6280254475ba39b448a4e59300c5dcfdb29cec622e3a6dc58196e8e5948ca113
+client: connected to 172.204.72.1
+Tiempo transcurrido por conexión: 4.285723 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_3.txt, tamaño 1000000 bytes
+Hash: 6280254475ba39b448a4e59300c5dcfdb29cec622e3a6dc58196e8e5948ca113
+client: connected to 172.204.72.1
+Tiempo transcurrido por conexión: 4.230960 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_3.txt, tamaño 1000000 bytes
+Hash: 6280254475ba39b448a4e59300c5dcfdb29cec622e3a6dc58196e8e5948ca113
+client: connected to 172.204.72.1
+Tiempo transcurrido por conexión: 4.307451 seg
+Transmision Finalizada
