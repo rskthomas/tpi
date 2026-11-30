@@ -17,8 +17,6 @@
 
 #define BACKLOG 10          // ammount of pendingconnections
 #define BUFFER_SIZE 10000000
-#define PAYLOAD_SIZE 1400   // payload size under ethernet MTU which is 1500 to avoid fragmentaito
-#define WINDOW_SIZE 64
 
 // bind socket wit getaddrinfo()
 int create_and_bind_socket(const char *port, int socktype)
@@ -90,7 +88,7 @@ int main(int argc, char *argv[])
     udp_sockfd = create_and_bind_socket(port, SOCK_DGRAM);
 
     // enlarge UDP buffer to absorb bursts without kernel drops
-    int rcvbuf = 2 * 1024 * 1024;
+    int rcvbuf = UDP_BUF_SIZE;
     if (setsockopt(udp_sockfd, SOL_SOCKET, SO_RCVBUF, &rcvbuf, sizeof rcvbuf) == -1) {
         perror("setsockopt SO_RCVBUF");
     }

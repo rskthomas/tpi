@@ -15,9 +15,6 @@
 #include <openssl/sha.h>
 #include "server.h"
 
-#define PAYLOAD_SIZE 1400   // Keeps UDP datagram < 1500-byte Ethernet MTU (§8)
-#define WINDOW_SIZE 64      // Fixed-window Selective Repeat burst size
-
 int main(int argc, char *argv[])
 {
     if (argc < 4) {
@@ -140,7 +137,7 @@ int main(int argc, char *argv[])
     }
 
     // create 2 MB socket buffer
-    int sndbuf = 2 * 1024 * 1024;
+    int sndbuf = UDP_BUF_SIZE;
     setsockopt(udp_sockfd, SOL_SOCKET, SO_SNDBUF, &sndbuf, sizeof sndbuf);
 
     // START TIMING
