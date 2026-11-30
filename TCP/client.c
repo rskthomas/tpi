@@ -90,6 +90,9 @@ int main(int argc, char *argv[])
     if (sockfd < 0)
         error("ERROR opening socket");
 
+    int yes = 1;
+    setsockopt(sockfd, IPPROTO_TCP, TCP_NODELAY, &yes, sizeof(yes));
+
     // TOMA LA DIRECCION DEL SERVER DE LOS ARGUMENTOS
     // gethostbyname is deprecated, use getaddrinfo()
     server = gethostbyname(argv[1]);
@@ -115,12 +118,14 @@ int main(int argc, char *argv[])
 
     // Inicio cronometro ----------------------------
     struct timespec begin, end;
+
+    const int TOTAL_BYTES = file_info.size + sizeof(file_info);
+    printf("Total bytes a enviar: %d \n", TOTAL_BYTES);
+
     clock_gettime(CLOCK_MONOTONIC, &begin);
 
     long int bytes_sent = 0;
     // cantidad total de bytes a enviar
-    const int TOTAL_BYTES = file_info.size + sizeof(file_info);
-    printf("Total bytes a enviar: %d \n", TOTAL_BYTES);
     int bytes_to_send;
   
     while (bytes_sent < TOTAL_BYTES)
@@ -139,20 +144,22 @@ int main(int argc, char *argv[])
         else bytes_sent += n;
     }
 
-    printf("Archivo %s, escritos en socket %ld bytes \n", argv[3], bytes_sent);
-    
     if (n < 0)
         error("ERROR writing to socket");
 
     // ESPERA RECIBIR UNA RESPUESTA
-    n = recv(sockfd, buffer, 255, 0);
+    n = recv(sockfd, response, sizeof(response) - 1, 0);
     if (n < 0)
         error("ERROR reading from socket");
+    response[n] = '\0';
 
     close(sockfd);
 
     // Terminó la conexión, finaliza el cronometro
     clock_gettime(CLOCK_MONOTONIC, &end);
+
+    printf("Archivo %s, escritos en socket %ld bytes \n", argv[3], bytes_sent);
+
     double time_spent = (end.tv_sec - begin.tv_sec) + (end.tv_nsec - begin.tv_nsec) / 1e9;
     printf("Tiempo transcurrido por conexión: %f seg\n", time_spent);
 
