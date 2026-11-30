@@ -1,5 +1,6 @@
-/* A simple server in the internet domain using TCP
-   The port number is passed as an argument */
+#include <unistd.h>
+#include <errno.h>
+#include <netinet/tcp.h>
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/socket.h>
@@ -15,6 +16,22 @@ void error(char *msg)
 {
     perror(msg);
     exit(1);
+}
+
+int read_all(int fd, void *buf, size_t len)
+{
+    char *p = (char *)buf;
+    size_t total = 0;
+    while (total < len) {
+        ssize_t n = read(fd, p + total, len - total);
+        if (n < 0) {
+            if (errno == EINTR) continue;
+            return -1;
+        }
+        if (n == 0) return -1;
+        total += (size_t)n;
+    }
+    return 0;
 }
 
 int main(int argc, char *argv[])
@@ -71,44 +88,57 @@ int main(int argc, char *argv[])
     // Loop principal
     while (1)
     {
+        clilen = sizeof(cli_addr);
         // SE BLOQUEA A ESPERAR UNA CONEXION
         newsockfd = accept(sockfd,
                            (struct sockaddr *)&cli_addr,
-                           &clilen);
+                           (socklen_t *)&clilen);
 
         // DEVUELVE UN NUEVO DESCRIPTOR POR EL CUAL SE VAN A REALIZAR LAS COMUNICACIONES
         if (newsockfd < 0)
             error("ERROR on accept");
-        bzero(buffer, BUFFER_SIZE);
 
-        // la primera lectura será del tamaño del struct que representa el tamaño del archivo
-        total_bytes = sizeof(file_info);
+        setsockopt(newsockfd, IPPROTO_TCP, TCP_NODELAY, &yes, sizeof(yes));
 
         bzero(&file_info, sizeof(file_info));
-        // lee el struct file_size
-        read(newsockfd, &file_info, sizeof(file_info));
+        if (read_all(newsockfd, &file_info, sizeof(file_info)) < 0) {
+            close(newsockfd);
+            continue;
+        }
+        file_info.name[sizeof(file_info.name) - 1] = '\0';
+
+        if (file_info.size <= 0 || file_info.size > BUFFER_SIZE) {
+            fprintf(stderr, "ERROR: tamaño de archivo inválido (%d)\n", file_info.size);
+            close(newsockfd);
+            continue;
+        }
+
         printf("Recibiendo archivo %s, tamaño %d bytes\n", file_info.name, file_info.size);
         printHex(file_info.sha256_hash);
-        
+
         total_bytes = file_info.size;
         bytes_read = 0;
 
         // LEE EL MENSAJE DEL CLIENTE
-        while ((n = read(newsockfd, buffer + bytes_read, total_bytes - bytes_read)) > 0)
+        while (bytes_read < total_bytes)
         {
-
-            if (n < 0)
+            n = read(newsockfd, buffer + bytes_read, total_bytes - bytes_read);
+            if (n < 0) {
+                if (errno == EINTR) continue;
                 error("ERROR reading from socket");
-
+            }
+            if (n == 0) {
+                fprintf(stderr, "ERROR: conexión cerrada prematuramente\n");
+                break;
+            }
             bytes_read += n;
         }
         printf("Recibidos %d bytes total \n", bytes_read);
-        
-   
+
         // calcula el hash del archivo recibido
-        calculate_sha256(buffer, bytes_read, calculated_hash);
+        calculate_sha256((unsigned char *)buffer, bytes_read, calculated_hash);
         printHex(calculated_hash);
-     
+
         compareHash(file_info.sha256_hash, calculated_hash);
 
         // RESPONDE AL CLIENTE

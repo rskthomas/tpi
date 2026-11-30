@@ -1,0 +1,30 @@
+Enviar archivo ../text_files/text_1.txt, tamaño 10000 bytes
+Hash: bcb4ee6cbb6e68f1cc27f0f4e0d300b7d86e0aac14e3eff57d4ac0d7cb38b1b1
+Total bytes a enviar: 10292 
+Archivo ../text_files/text_1.txt, escritos en socket 10292 bytes 
+Tiempo transcurrido por conexión: 0.008999 seg
+I got your message
+Enviar archivo ../text_files/text_1.txt, tamaño 10000 bytes
+Hash: bcb4ee6cbb6e68f1cc27f0f4e0d300b7d86e0aac14e3eff57d4ac0d7cb38b1b1
+Total bytes a enviar: 10292 
+Archivo ../text_files/text_1.txt, escritos en socket 10292 bytes 
+Tiempo transcurrido por conexión: 0.010661 seg
+I got your message
+Enviar archivo ../text_files/text_1.txt, tamaño 10000 bytes
+Hash: bcb4ee6cbb6e68f1cc27f0f4e0d300b7d86e0aac14e3eff57d4ac0d7cb38b1b1
+Total bytes a enviar: 10292 
+Archivo ../text_files/text_1.txt, escritos en socket 10292 bytes 
+Tiempo transcurrido por conexión: 0.010334 seg
+I got your message
+Enviar archivo ../text_files/text_1.txt, tamaño 10000 bytes
+Hash: bcb4ee6cbb6e68f1cc27f0f4e0d300b7d86e0aac14e3eff57d4ac0d7cb38b1b1
+Total bytes a enviar: 10292 
+Archivo ../text_files/text_1.txt, escritos en socket 10292 bytes 
+Tiempo transcurrido por conexión: 0.009099 seg
+I got your message
+Enviar archivo ../text_files/text_1.txt, tamaño 10000 bytes
+Hash: bcb4ee6cbb6e68f1cc27f0f4e0d300b7d86e0aac14e3eff57d4ac0d7cb38b1b1
+Total bytes a enviar: 10292 
+Archivo ../text_files/text_1.txt, escritos en socket 10292 bytes 
+Tiempo transcurrido por conexión: 0.008848 seg
+I got your message

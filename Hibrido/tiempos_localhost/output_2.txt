@@ -1,0 +1,25 @@
+Enviar archivo ../text_files/text_2.txt, tamaño 100000 bytes
+Hash: dc666cdaa9dc02566a4bad54464dd2016ded3368b455d40a67e0ca062e3510aa
+client: connected to 127.0.0.1
+Tiempo transcurrido por conexión: 0.000174 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_2.txt, tamaño 100000 bytes
+Hash: dc666cdaa9dc02566a4bad54464dd2016ded3368b455d40a67e0ca062e3510aa
+client: connected to 127.0.0.1
+Tiempo transcurrido por conexión: 0.000185 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_2.txt, tamaño 100000 bytes
+Hash: dc666cdaa9dc02566a4bad54464dd2016ded3368b455d40a67e0ca062e3510aa
+client: connected to 127.0.0.1
+Tiempo transcurrido por conexión: 0.000207 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_2.txt, tamaño 100000 bytes
+Hash: dc666cdaa9dc02566a4bad54464dd2016ded3368b455d40a67e0ca062e3510aa
+client: connected to 127.0.0.1
+Tiempo transcurrido por conexión: 0.000172 seg
+Transmision Finalizada
+Enviar archivo ../text_files/text_2.txt, tamaño 100000 bytes
+Hash: dc666cdaa9dc02566a4bad54464dd2016ded3368b455d40a67e0ca062e3510aa
+client: connected to 127.0.0.1
+Tiempo transcurrido por conexión: 0.000215 seg
+Transmision Finalizada

@@ -11,8 +11,8 @@ void compareHash(unsigned char *hash1, unsigned char *hash2);
 struct file_info
 {
     int size;
-    char name[20];
-    unsigned char sha256_hash[HASH_SIZE]; 
+    char name[256];
+    unsigned char sha256_hash[HASH_SIZE];
 };
 
 

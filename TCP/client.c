@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <unistd.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -51,7 +52,8 @@ int main(int argc, char *argv[])
     // Obtener el tamaño del archivo y el nombre y guardarlo en el struct
     file_info.size = ftell(file);
 
-    memcpy(file_info.name, argv[3], strlen(argv[3]));
+    strncpy(file_info.name, argv[3], sizeof(file_info.name) - 1);
+    file_info.name[sizeof(file_info.name) - 1] = '\0';
     printf("Enviar archivo %s, tamaño %d bytes\n", file_info.name, file_info.size);
 
     // Volver al inicio del archivo
@@ -88,6 +90,9 @@ int main(int argc, char *argv[])
     if (sockfd < 0)
         error("ERROR opening socket");
 
+    int yes = 1;
+    setsockopt(sockfd, IPPROTO_TCP, TCP_NODELAY, &yes, sizeof(yes));
+
     // TOMA LA DIRECCION DEL SERVER DE LOS ARGUMENTOS
     // gethostbyname is deprecated, use getaddrinfo()
     server = gethostbyname(argv[1]);
@@ -108,16 +113,19 @@ int main(int argc, char *argv[])
     serv_addr.sin_port = htons(portno);
 
     // DESCRIPTOR - DIRECCION - TAMAÑO DIRECCION
-    if (connect(sockfd, &serv_addr, sizeof(serv_addr)) < 0)
+    if (connect(sockfd, (struct sockaddr *)&serv_addr, sizeof(serv_addr)) < 0)
         error("ERROR connecting");
 
     // Inicio cronometro ----------------------------
-    clock_t begin = clock();
+    struct timespec begin, end;
+
+    const int TOTAL_BYTES = file_info.size + sizeof(file_info);
+    printf("Total bytes a enviar: %d \n", TOTAL_BYTES);
+
+    clock_gettime(CLOCK_MONOTONIC, &begin);
 
     long int bytes_sent = 0;
     // cantidad total de bytes a enviar
-    const int TOTAL_BYTES = file_info.size + sizeof(file_info);
-    printf("Total bytes a enviar: %d \n", TOTAL_BYTES);
     int bytes_to_send;
   
     while (bytes_sent < TOTAL_BYTES)
@@ -136,23 +144,24 @@ int main(int argc, char *argv[])
         else bytes_sent += n;
     }
 
-    printf("Archivo %s, escritos en socket %ld bytes \n", argv[3], bytes_sent);
-    
     if (n < 0)
         error("ERROR writing to socket");
 
     // ESPERA RECIBIR UNA RESPUESTA
-    n = recv(sockfd, buffer, 255, 0);
+    n = recv(sockfd, response, sizeof(response) - 1, 0);
     if (n < 0)
         error("ERROR reading from socket");
+    response[n] = '\0';
 
     close(sockfd);
 
     // Terminó la conexión, finaliza el cronometro
-    clock_t end = clock();
-    double time_spent = (double)(end - begin) / CLOCKS_PER_SEC;
+    clock_gettime(CLOCK_MONOTONIC, &end);
 
-    printf("Tiempo transcurrido por conexión: %f \n", (time_spent * 1000) / 2);
+    printf("Archivo %s, escritos en socket %ld bytes \n", argv[3], bytes_sent);
+
+    double time_spent = (end.tv_sec - begin.tv_sec) + (end.tv_nsec - begin.tv_nsec) / 1e9;
+    printf("Tiempo transcurrido por conexión: %f seg\n", time_spent);
 
     printf("%s\n", response);
     // terminamos de usar el socket, liberamos memoria y cerramos el archivo
